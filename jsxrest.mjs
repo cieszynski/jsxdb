@@ -7,11 +7,15 @@ const PATTERN = new URLPattern({
 
 const fetchHandler = async (event) => {
     const handler = async (request) => {
-        const { url, method, headers, body } = request;
+        const { url, method, headers } = request;
 
         if (!PATTERN.test(url)) {
             return fetch(request);
         }
+
+        // must be as early as possible so that the
+        // database transaction has not already expired
+        const body = await request.json();
 
         const { dbname, storename, itemid, subpath } = PATTERN.exec(url)
             .pathname.groups;
@@ -81,9 +85,27 @@ const fetchHandler = async (event) => {
                                     indexNames: store.indexNames,
                                     count: await store.count(),
                                     status: 200,
-                                    result: await store.parse(queryobj),
+                                    result: [],
                                 });
+
+                                if (queryobj.query.length) {
+                                    response.result = await store.parse(
+                                        queryobj,
+                                    );
+                                }
                                 break;
+
+                            case "PUT": {
+                                body[store.keyPath] = JSxUtils.intOrString(body[store.keyPath])
+                                const id = body[store.keyPath];
+                                console.log(body)
+                                body[store.keyPath] = await store.put(body);
+                                response.result = body;
+                                response.status = id === body[store.keyPath]
+                                    ? 200
+                                    : 201;
+                                break;
+                            }
                         }
                         db.close();
                     } else {
@@ -131,8 +153,10 @@ const fetchHandler = async (event) => {
                     }
                 }
             }
-        } catch (e) {
+        } catch (e /* { name, message } */) {
             console.error(e);
+            response.status = 500;
+            response.error = e; // { name, message };
         } finally {
             return new Response(JSON.stringify(response), {
                 status: response.status,

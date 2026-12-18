@@ -38,8 +38,8 @@
     * [.lt(x)](#module_JSxDB.lt) ⇒ <code>IDBKeyRange</code>
     * [.ge(y)](#module_JSxDB.ge) ⇒ <code>IDBKeyRange</code>
     * [.gt(y)](#module_JSxDB.gt) ⇒ <code>IDBKeyRange</code>
-    * [.between(x, y, [bx], [by])](#module_JSxDB.between) ⇒ <code>IDBKeyRange</code>
-    * [.startsWith(s)](#module_JSxDB.startsWith) ⇒ <code>IDBKeyRange</code>
+    * [.bt(x, y, [bx], [by])](#module_JSxDB.bt) ⇒ <code>IDBKeyRange</code>
+    * [.sw(s)](#module_JSxDB.sw) ⇒ <code>IDBKeyRange</code>
     * [.databases()](#module_JSxDB.databases) ⇒ <code>Promise</code>
     * [.init(name, scheme)](#module_JSxDB.init) ⇒ <code>Promise</code>
     * [.open(name)](#module_JSxDB.open) ⇒ <code>Promise</code>
@@ -100,9 +100,9 @@ greater than - operator (or use ">" instead)
 | --- | --- |
 | y | <code>Any</code> | 
 
-<a name="module_JSxDB.between"></a>
+<a name="module_JSxDB.bt"></a>
 
-### JSxDB.between(x, y, [bx], [by]) ⇒ <code>IDBKeyRange</code>
+### JSxDB.bt(x, y, [bx], [by]) ⇒ <code>IDBKeyRange</code>
 between - operator (or use "><" instead)
 
 **Kind**: static method of [<code>JSxDB</code>](#module_JSxDB)  
@@ -114,9 +114,9 @@ between - operator (or use "><" instead)
 | [bx] | <code>Boolean</code> | <code>false</code> | 
 | [by] | <code>Boolean</code> | <code>false</code> | 
 
-<a name="module_JSxDB.startsWith"></a>
+<a name="module_JSxDB.sw"></a>
 
-### JSxDB.startsWith(s) ⇒ <code>IDBKeyRange</code>
+### JSxDB.sw(s) ⇒ <code>IDBKeyRange</code>
 starts with - operator (or use ">>" instead)
 
 **Kind**: static method of [<code>JSxDB</code>](#module_JSxDB)  
@@ -315,7 +315,18 @@ Opens the database to work with
 <a name="Store+add"></a>
 
 ### store.add(obj, [key]) ⇒ <code>Promise</code>
+The add() method is an insert only method for adding new records to an object store.
+
 **Kind**: instance method of [<code>Store</code>](#Store)  
+**Throws**:
+
+- <code>ReadOnlyError</code> 
+- <code>TransactionInactiveError</code> 
+- <code>DataError</code> 
+- <code>InvalidStateError</code> 
+- <code>DataCloneError</code> 
+- <code>ConstraintError</code> 
+
 
 | Param | Type |
 | --- | --- |
@@ -398,7 +409,18 @@ Opens the database to work with
 <a name="Store+put"></a>
 
 ### store.put(obj, key) ⇒ <code>Promise</code>
+The put() method updates a given record in a database, 
+or inserts a new record if the given item does not already exist.
+
 **Kind**: instance method of [<code>Store</code>](#Store)  
+**Throws**:
+
+- <code>ReadOnlyError</code> 
+- <code>TransactionInactiveError</code> 
+- <code>DataError</code> 
+- <code>InvalidStateError</code> 
+- <code>DataCloneError</code> 
+
 
 | Param | Type |
 | --- | --- |

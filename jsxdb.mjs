@@ -468,11 +468,17 @@ class Store {
      */
     abort = () => this.#store.transaction.abort();
 
-    /**
+    /** The add() method is an insert only method for adding new records to an object store.
      * @function
      * @param {Object} obj
      * @param {Key} [key]
      * @returns {Promise}
+     * @throws {ReadOnlyError}
+     * @throws {TransactionInactiveError}
+     * @throws {DataError}
+     * @throws {InvalidStateError}
+     * @throws {DataCloneError}
+     * @throws {ConstraintError}
      */
     add = (obj, key) => this.#execute("add", obj, key);
 
@@ -540,11 +546,17 @@ class Store {
      */
     getKey = (keyOrKeyRange) => this.#execute("getKey", keyOrKeyRange);
 
-    /**
+    /** The put() method updates a given record in a database, 
+     * or inserts a new record if the given item does not already exist.
      * @function
      * @param {Object} obj
      * @param {Key} key
      * @returns {Promise}
+     * @throws {ReadOnlyError}
+     * @throws {TransactionInactiveError}
+     * @throws {DataError}
+     * @throws {InvalidStateError}
+     * @throws {DataCloneError}
      */
     put = (obj, key) => this.#execute("put", obj, key);
 
